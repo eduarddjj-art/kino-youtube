@@ -4,12 +4,11 @@
   "version": "1.2.0",
   "apiVersion": 3,
   "entry": "plugin.js",
-  "capabilities": ["catalog", "search", "resolve"],
+  "capabilities": ["search", "resolve"],
   "catalogs": [
     { "id": "trending", "name": "Tendencias YouTube", "kind": "movie" }
   ],
   "description": "Busca y reproduce videos de YouTube sin anuncios",
   "hosts": ["www.youtube.com"],
   "streamHosts": ["googlevideo.com", "*.googlevideo.com"]
-}
-
+  ]
