@@ -9,6 +9,6 @@
     { "id": "trending", "name": "Tendencias YouTube", "kind": "movie" }
   ],
   "description": "Busca y reproduce videos de YouTube sin anuncios",
-  "hosts": ["://youtube.com", "youtube.com", "://ytimg.com"],
+  "hosts": ["www.youtube.com", "youtube.com", "://ytimg.com"],
   "streamHosts": ["googlevideo.com", "*.googlevideo.com"]
 }
