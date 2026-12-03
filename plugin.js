@@ -1,4 +1,4 @@
-function mapPiped(items) {
+unction mapPiped(items) {
   return items.filter(function (v) { return v && v.url; }).map(function (v) {
     var parts = v.url.split("v=");
     var id = parts[1] ? parts[1].split("&")[0] : v.url.split("/").pop();
@@ -15,19 +15,21 @@ function mapInvidious(data) {
 export async function catalog(req) {
   var q = String((req && req.search) || "").trim();
   if (q) return search({ q: q });
-  for (var h of PIPED) {
+  var piped = ["https://kavin.rocks", "https://adminforge.de"];
+  for (var i = 0; i < piped.length; i++) {
     try {
-      var res = await kino.fetch(h + "/trending?region=ES");
+      var res = await kino.fetch(piped[i] + "/trending?region=ES");
       var data = await res.json();
       var items = Array.isArray(data) ? data : (data.items || []);
       if (items.length) return mapPiped(items);
     } catch (e) {}
   }
-  for (var h of INVIDIOUS) {
+  var inv = ["https://jing.rocks", "https://datura.network"];
+  for (var j = 0; j < inv.length; j++) {
     try {
-      var res = await kino.fetch(h + "/api/v1/trending?region=ES");
-      var data = await res.json();
-      if (Array.isArray(data) && data.length) return mapInvidious(data);
+      var res2 = await kino.fetch(inv[j] + "/api/v1/trending?region=ES");
+      var data2 = await res2.json();
+      if (Array.isArray(data2) && data2.length) return mapInvidious(data2);
     } catch (e) {}
   }
   return [];
@@ -36,19 +38,21 @@ export async function catalog(req) {
 export async function search(query) {
   var q = String((query && query.q) || "").trim();
   if (!q) return [];
-  for (var h of PIPED) {
+  var piped = ["https://kavin.rocks", "https://adminforge.de"];
+  for (var i = 0; i < piped.length; i++) {
     try {
-      var res = await kino.fetch(h + "/search?q=" + encodeURIComponent(q) + "&filter=videos");
+      var res = await kino.fetch(piped[i] + "/search?q=" + encodeURIComponent(q) + "&filter=videos");
       var data = await res.json();
       var items = data.items || [];
       if (items.length) return mapPiped(items);
     } catch (e) {}
   }
-  for (var h of INVIDIOUS) {
+  var inv = ["https://jing.rocks", "https://datura.network"];
+  for (var j = 0; j < inv.length; j++) {
     try {
-      var res = await kino.fetch(h + "/api/v1/search?q=" + encodeURIComponent(q) + "&type=video");
-      var data = await res.json();
-      if (Array.isArray(data) && data.length) return mapInvidious(data);
+      var res2 = await kino.fetch(inv[j] + "/api/v1/search?q=" + encodeURIComponent(q) + "&type=video");
+      var data2 = await res2.json();
+      if (Array.isArray(data2) && data2.length) return mapInvidious(data2);
     } catch (e) {}
   }
   return [];
@@ -56,28 +60,30 @@ export async function search(query) {
 
 export async function resolve(ref) {
   var id = typeof ref === "string" ? ref : (ref && ref.ref);
-  for (var h of PIPED) {
+  var piped = ["https://kavin.rocks", "https://adminforge.de"];
+  for (var i = 0; i < piped.length; i++) {
     try {
-      var res = await kino.fetch(h + "/streams/" + encodeURIComponent(id));
+      var res = await kino.fetch(piped[i] + "/streams/" + encodeURIComponent(id));
       var data = await res.json();
       var streams = [];
       if (data.hls) streams.push({ url: data.hls, label: "Auto (HLS)" });
-      for (var s of (data.videoStreams || [])) {
-        if (!s.videoOnly && s.url) streams.push({ url: s.url, label: s.quality || "MP4" });
+      var list = data.videoStreams || [];
+      for (var k = 0; k < list.length; k++) {
+        if (!list[k].videoOnly && list[k].url) streams.push({ url: list[k].url, label: list[k].quality || "MP4" });
       }
       if (streams.length) return { streams: streams };
     } catch (e) {}
   }
-  for (var h of INVIDIOUS) {
+  var inv = ["https://jing.rocks", "https://datura.network"];
+  for (var j = 0; j < inv.length; j++) {
     try {
-      var res = await kino.fetch(h + "/api/v1/videos/" + encodeURIComponent(id));
-      var data = await res.json();
-      var streams = (data.formatStreams || []).filter(function (s) { return s && s.url; }).map(function (s) {
+      var res2 = await kino.fetch(inv[j] + "/api/v1/videos/" + encodeURIComponent(id));
+      var data2 = await res2.json();
+      var streams2 = (data2.formatStreams || []).filter(function (s) { return s && s.url; }).map(function (s) {
         return { url: s.url, label: s.qualityLabel || "MP4" };
       });
-      if (streams.length) return { streams: streams };
+      if (streams2.length) return { streams: streams2 };
     } catch (e) {}
   }
   throw kino.error("not_found", "No se pudo obtener el video");
 }
-
