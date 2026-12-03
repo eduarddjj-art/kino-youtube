@@ -1,11 +1,15 @@
 {
   "id": "casa-youtube",
   "name": "YouTube en KinoTV",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "apiVersion": 3,
   "entry": "plugin.js",
-  "capabilities": ["search", "resolve"],
+  "capabilities": ["catalog", "search", "resolve"],
+  "catalogs": [
+    { "id": "trending", "name": "Tendencias YouTube", "kind": "movie" }
+  ],
   "description": "Busca y reproduce videos de YouTube sin anuncios",
-  "hosts": ["pipedapi.kavin.rocks", "pipedapi.adminforge.de", "invidious.jing.rocks", "iv.datura.network"],
-  "streamHosts": ["googlevideo.com", "*.googlevideo.com", "pipedproxy.kavin.rocks", "*.pipedproxy.kavin.rocks"]
+  "hosts": ["://youtube.com"],
+  "streamHosts": ["googlevideo.com", "*.googlevideo.com"]
 }
+
