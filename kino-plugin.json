@@ -1,0 +1,11 @@
+{
+  "id": "casa-youtube",
+  "name": "YouTube en KinoTV",
+  "version": "1.0.0",
+  "apiVersion": 3,
+  "entry": "plugin.js",
+  "description": "Busca y reproduce videos de YouTube sin anuncios",
+  "hosts": ["pipedapi.kavin.rocks", "pipedapi.adminforge.de", "invidious.jing.rocks", "iv.datura.network"],
+  "streamHosts": ["googlevideo.com", "*.googlevideo.com", "pipedproxy.kavin.rocks", "*.pipedproxy.kavin.rocks"]
+}
+
