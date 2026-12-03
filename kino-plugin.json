@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "apiVersion": 3,
   "entry": "plugin.js",
+  "capabilities": ["search", "resolve"],
   "description": "Busca y reproduce videos de YouTube sin anuncios",
   "hosts": ["pipedapi.kavin.rocks", "pipedapi.adminforge.de", "invidious.jing.rocks", "iv.datura.network"],
   "streamHosts": ["googlevideo.com", "*.googlevideo.com", "pipedproxy.kavin.rocks", "*.pipedproxy.kavin.rocks"]
 }
-
